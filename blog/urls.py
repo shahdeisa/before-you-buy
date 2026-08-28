@@ -10,4 +10,5 @@ urlpatterns = [
     path('add-post/', views.add_post, name='add_post'),
     path('post/<int:post_id>/delete/', views.delete_post, name='delete_post'),
     path('comment/<int:comment_id>/delete/', views.delete_comment, name='delete_comment'),
+    path('logout/', views.logout_view, name='logout'),
 ]

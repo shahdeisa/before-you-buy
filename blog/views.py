@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.models import User
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth.decorators import login_required
 from .models import Post, Comment
 
 
@@ -9,6 +10,7 @@ def home(request):
     return render(request, 'blog/home.html', {'posts': posts})
 
 
+@login_required
 def post_detail(request, post_id):
     post = get_object_or_404(Post, id=post_id)
 
@@ -31,6 +33,11 @@ def register(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
+
+        if User.objects.filter(username=username).exists():
+            return render(request, 'blog/register.html', {
+                'error': 'Username already exists. Please choose another one.'
+            })
 
         user = User.objects.create_user(
             username=username,
@@ -64,17 +71,22 @@ def login_view(request):
         })
 
     return render(request, 'blog/login.html')
+def logout_view(request):
+    logout(request)
+    return redirect('home')
 
-
+@login_required
 def add_post(request):
     if request.method == 'POST':
         title = request.POST.get('title')
         body = request.POST.get('body')
+        image = request.FILES.get('image')
 
         if title and body:
             Post.objects.create(
                 title=title,
                 body=body,
+                image=image,
                 author=request.user
             )
 

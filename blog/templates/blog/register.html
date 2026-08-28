@@ -30,6 +30,9 @@
         <div class="form-card">
 
             <h1>Create Account</h1>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
 
             <form method="POST">
 

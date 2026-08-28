@@ -17,10 +17,28 @@
         </div>
 
         <div class="nav-links">
+
             <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'add_post' %}">Add New Post</a>
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'register' %}">Register</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'add_post' %}">Add New Post</a>
+
+                <span class="user-name">
+                    Hi, {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="logout-link">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+
+            {% endif %}
+
         </div>
 
     </nav>
@@ -34,7 +52,6 @@
             Share your thoughts and discover what others think before you buy.
         </p>
 
-
         <h2>Latest Posts</h2>
 
 
@@ -42,21 +59,39 @@
 
             <div class="post-card">
 
+                <!-- Post Title -->
                 <h3>
                     <a href="{% url 'post_detail' post.id %}">
                         {{ post.title }}
                     </a>
                 </h3>
 
+
+                <!-- Post Image - Optional -->
+                {% if post.image %}
+                <img 
+                    src="{{ post.image.url }}"
+                    alt="{{ post.title }}"
+                    class="post-image home-post-image">
+                {% endif %}
+
+
+                <!-- Post Body -->
                 <p>
                     {{ post.body }}
                 </p>
 
+
+                <!-- Author -->
                 <p class="post-author">
                     By {{ post.author.username }}
                 </p>
 
-                <a class="btn" href="{% url 'post_detail' post.id %}">
+
+                <!-- Read More -->
+                <a
+                    class="btn"
+                    href="{% url 'post_detail' post.id %}">
                     Read More
                 </a>
 
@@ -74,4 +109,3 @@
 
 </body>
 </html>
-```

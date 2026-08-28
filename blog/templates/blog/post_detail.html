@@ -16,11 +16,29 @@
         </div>
 
         <div class="nav-links">
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'add_post' %}">Add New Post</a>
-            <a href="{% url 'login' %}">Login</a>
-            <a href="{% url 'register' %}">Register</a>
-        </div>
+
+    <a href="{% url 'home' %}">Home</a>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'add_post' %}">Add New Post</a>
+
+        <span class="user-name">
+            Hi, {{ user.username }}
+        </span>
+
+        <a href="{% url 'logout' %}" class="logout-link">
+            Logout
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+
+    {% endif %}
+
+</div>
 
     </nav>
 
@@ -32,7 +50,11 @@
         <div class="post-card">
 
             <h1>{{ post.title }}</h1>
-
+         {% if post.image %}
+            <img src="{{ post.image.url }}"
+            alt="{{ post.title }}"
+            class="post-detail-image">
+         {% endif %}
             <p class="post-author">
                 By {{ post.author.username }}
             </p>
