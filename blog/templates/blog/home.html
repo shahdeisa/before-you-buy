@@ -1,0 +1,77 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Before You Buy</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Before You Buy
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'add_post' %}">Add New Post</a>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <h1>Before You Buy</h1>
+
+        <p class="subtitle">
+            Share your thoughts and discover what others think before you buy.
+        </p>
+
+
+        <h2>Latest Posts</h2>
+
+
+        {% for post in posts %}
+
+            <div class="post-card">
+
+                <h3>
+                    <a href="{% url 'post_detail' post.id %}">
+                        {{ post.title }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ post.body }}
+                </p>
+
+                <p class="post-author">
+                    By {{ post.author.username }}
+                </p>
+
+                <a class="btn" href="{% url 'post_detail' post.id %}">
+                    Read More
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="post-card">
+                <p>No posts yet.</p>
+            </div>
+
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>
+```
